@@ -4,8 +4,8 @@ A React weather app that shows the current weather and a 5-day forecast for any 
 
 - **Student ID:** 101475983
 - **Course:** COMP3123 Full Stack Development I, Lab Test 2
-- **Live demo:** _add your Vercel URL here_
-- **Repository:** _add your GitHub URL here_
+- **Live demo:** https://101475983-comp3123-labtest2.vercel.app
+- **Repository:** https://github.com/YashZinzuvadiya/101475983_comp3123_labtest2
 
 ---
 
