@@ -3,8 +3,8 @@
 COMP3123 Lab Test 2 – Weather app built with React.
 
 Live site: https://101475983-comp3123-labtest2.vercel.app
-Repo: https://github.com/YashZinzuvadiya/101475983_comp3123_labtest2
 
+Name: Yash Zinzuvadiya
 Student ID: 101475983
 
 ## About
