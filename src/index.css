@@ -214,7 +214,7 @@ button {
 
 .grid {
   display: grid;
-  grid-template-columns: minmax(280px, 380px) 1fr;
+  grid-template-columns: minmax(280px, 380px) minmax(0, 1fr);
   gap: 18px;
   transition: opacity 0.3s;
 }
@@ -255,8 +255,8 @@ button {
   height: 150px;
   margin: 4px 0 -10px -16px;
   border-radius: 50%;
-  background: radial-gradient(circle, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 65%);
-  filter: drop-shadow(0 10px 24px rgba(0, 0, 0, 0.25));
+  background: radial-gradient(circle, rgba(15, 25, 45, 0.35) 0%, rgba(15, 25, 45, 0) 68%);
+  filter: drop-shadow(0 6px 14px rgba(0, 0, 0, 0.35));
   animation: float 5s ease-in-out infinite;
 }
 .hero__temp {
@@ -342,6 +342,7 @@ button {
 /* ---------- Forecast ---------- */
 .forecast {
   grid-column: 1 / -1;
+  min-width: 0;
   padding: 20px;
 }
 .forecast__head {
@@ -451,7 +452,7 @@ button {
 /* ---------- Responsive ---------- */
 @media (max-width: 820px) {
   .grid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
   .hero {
     min-height: auto;
@@ -474,4 +475,9 @@ button {
   .hero__icon {
     animation: none;
   }
+}
+
+/* Keep light-grey OpenWeatherMap icons visible on pale themes */
+.wicon {
+  filter: drop-shadow(0 2px 6px rgba(10, 20, 40, 0.35));
 }
