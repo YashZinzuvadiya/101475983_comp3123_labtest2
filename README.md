@@ -1,111 +1,128 @@
-# 101475983_comp3123_labtest2 – Weather Forecast App
+# 101475983_comp3123_labtest2
 
-A React weather app that shows the current weather and a 5-day forecast for any city, using live data from the **OpenWeatherMap API**. The background theme changes with the weather condition (clear day or night, clouds, rain, thunder, snow, mist).
+COMP3123 Lab Test 2 – Weather app built with React.
 
-- **Student ID:** 101475983
-- **Course:** COMP3123 Full Stack Development I, Lab Test 2
-- **Live demo:** https://101475983-comp3123-labtest2.vercel.app
-- **Repository:** https://github.com/YashZinzuvadiya/101475983_comp3123_labtest2
+Live site: https://101475983-comp3123-labtest2.vercel.app
+Repo: https://github.com/YashZinzuvadiya/101475983_comp3123_labtest2
 
----
+Student ID: 101475983
 
-## API used
+## About
 
-[OpenWeatherMap](https://openweathermap.org/api) (free tier):
+A weather app where you can search any city and see its current weather and a 5 day forecast. It loads Toronto by default. The background colour changes based on the weather (clear, cloudy, rain, snow, etc.) and whether it's day or night in that city.
 
-| Purpose | Endpoint |
-| --- | --- |
-| Current weather | `GET https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API_KEY}` |
-| 5-day / 3-hour forecast | `GET https://api.openweathermap.org/data/2.5/forecast?q={city}&appid={API_KEY}` |
-| "Use my location" | the same endpoints with `lat` and `lon` in place of `q` |
-| Condition icons | `https://openweathermap.org/img/wn/{icon}@2x.png` ([list](https://openweathermap.org/weather-conditions)) |
+What it shows:
 
-A sample `/weather` response for Toronto is saved in [`docs/sample-weather-response.json`](docs/sample-weather-response.json).
+- City, country, date and local time
+- Weather icon, temperature, condition and "feels like"
+- Humidity, wind speed/direction/gust, pressure, sea and ground level, cloud cover, visibility, min/max temp, sunrise and sunset
+- 5 day forecast. Clicking a day shows the 3-hour breakdown for it.
 
-## Features
+Other stuff I added:
 
-- **Search by city** (for example `Toronto` or `Paris,FR`), **use my location** (browser geolocation), and **recent-search chips** saved in `localStorage`.
-- **Current conditions card:** day, date, city and country, local time, coordinates, OpenWeatherMap icon, temperature, condition, description, feels-like, and high/low.
-- **Details grid with every field in the response:** feels like, humidity, wind speed and direction (with a compass arrow), wind gust, pressure, sea level, ground level, cloud cover, visibility, max/min temperature, rain or snow volume, sunrise and sunset (shown in the city's own time zone).
-- **5-day forecast:** click a day to see its 3-hourly breakdown, including chance of rain.
-- **°C / °F toggle.** The API returns Kelvin, and the app converts it on the client.
-- **Refresh button.** The browser tab title shows the live temperature.
-- **Dynamic themes:** the gradient is chosen from the weather condition `id` and the day/night icon suffix.
-- **Error handling:** clear messages for an unknown city (404), an invalid key (401) and rate limits (429). The last good result stays on screen.
-- Responsive glassmorphism layout using the **Outfit** Google Font.
+- Search by city name (you can add a country code like `Paris,FR`)
+- A location button that uses the browser's geolocation
+- Recent searches (last 5, saved in localStorage)
+- °C / °F toggle
+- Refresh button
+- Error message if the city isn't found or the key is wrong
+- Works on mobile
 
-## React concepts demonstrated
+## API
 
-| Concept | Where |
-| --- | --- |
-| **State (`useState`)** | `App.jsx` (unit, selected day, recent searches), `SearchBar.jsx` (input text), `useWeather.js` (data, loading, error) |
-| **Effects (`useEffect`)** | `useWeather.js` subscribes to the RxJS stream on mount and unsubscribes on unmount. `App.jsx` saves settings to `localStorage` and updates the tab title. |
-| **Props** | `CurrentWeather`, `WeatherDetails`, `Forecast`, `SearchBar` and `WeatherIcon` all receive data and callbacks through props |
-| **RxJS observables** | `weatherService.js`: `forkJoin` runs the current-weather and forecast requests in parallel, and `catchError` turns failures into values. `useWeather.js`: a `Subject` search stream with `map`, `filter`, `startWith`, `debounceTime`, `distinctUntilChanged` and `switchMap` (cancels stale requests). |
-| **Custom hook** | `useWeather(initialCity, onSuccess)` |
-| **HTTP client** | `axios` (wrapped with RxJS `from`) |
+I used the OpenWeatherMap API (free plan):
 
-## Project structure
+- Current weather: `https://api.openweathermap.org/data/2.5/weather?q={city}&appid={API key}`
+- Forecast: `https://api.openweathermap.org/data/2.5/forecast?q={city}&appid={API key}`
+- Icons: `https://openweathermap.org/img/wn/{icon}@2x.png`
+
+I didn't pass a `units` param so temperatures come back in Kelvin, and the app converts them. There's a sample response in `docs/sample-weather-response.json`.
+
+## How it's built
+
+- React + Vite
+- axios for the requests
+- RxJS for the search. Searches go into a Subject, and the stream uses `debounceTime`, `distinctUntilChanged` and `switchMap` so typing fast or searching twice doesn't fire extra requests and old responses get cancelled. `forkJoin` gets the current weather and forecast at the same time.
+- `useState` for the data, loading/error state, units, selected day and recent searches
+- `useEffect` to subscribe to the RxJS stream when the page loads (and unsubscribe on unmount), and to save settings to localStorage
+- Props to pass the data down to the components
+
+Folder layout:
 
 ```
 src/
-├── App.jsx                  # layout, theme, unit toggle, state
-├── index.css                # themes + responsive styles
-├── components/
-│   ├── SearchBar.jsx        # search form, geolocation, recent chips
-│   ├── CurrentWeather.jsx   # hero card
-│   ├── WeatherDetails.jsx   # all metrics grid
-│   ├── Forecast.jsx         # 5-day strip + hourly breakdown
-│   └── WeatherIcon.jsx      # OpenWeatherMap icon
-├── hooks/useWeather.js      # RxJS search stream -> React state
-├── services/weatherService.js # axios + RxJS API calls
-└── utils/format.js          # unit conversion, dates, theme mapping
+  App.jsx                    main page
+  index.css                  styles and weather themes
+  components/
+    SearchBar.jsx
+    CurrentWeather.jsx
+    WeatherDetails.jsx
+    Forecast.jsx
+    WeatherIcon.jsx
+  hooks/useWeather.js        RxJS stream -> React state
+  services/weatherService.js API calls
+  utils/format.js            unit conversion, dates, picking the theme
 ```
 
-## Setup and running locally
+## Running it locally
 
-Requirements: Node.js 20+ and a free OpenWeatherMap API key (https://home.openweathermap.org/api_keys).
+You need Node and an OpenWeatherMap API key (sign up at openweathermap.org, the key can take a little while to activate).
 
 ```bash
-git clone <your-repo-url>
+git clone https://github.com/YashZinzuvadiya/101475983_comp3123_labtest2.git
 cd 101475983_comp3123_labtest2
 npm install
-cp .env.example .env        # then paste your key into .env
-npm run dev                 # http://localhost:5173
+cp .env.example .env
 ```
 
-`.env`:
+Put your key in `.env`:
 
 ```
-VITE_OWM_API_KEY=your_openweathermap_api_key_here
+VITE_OWM_API_KEY=your_key_here
 ```
 
-Production build: `npm run build`, then `npm run preview`.
+Then run `npm run dev` and open http://localhost:5173.
 
-## Deployment (Vercel)
+## Deployment
 
-1. Import the GitHub repository at https://vercel.com/new. Vercel detects the **Vite** framework automatically.
-2. Under **Environment Variables**, add `VITE_OWM_API_KEY` with your key.
-3. Deploy. If you add or change the variable later, redeploy so it is included in the build.
+Deployed on Vercel. The `VITE_OWM_API_KEY` variable is set in the Vercel project settings, and it redeploys when I push to `main`.
 
 ## Screenshots
 
-_Save the screenshots in `screenshots/` and they will show up here._
+**Home page** – Toronto loads by default. The theme matches the current weather.
 
-| Screen | Description |
-| --- | --- |
-| ![Home](screenshots/01-home.png) | **Home (Toronto):** loads the default city on start, with the theme matching the current condition. |
-| ![Details](screenshots/02-details.png) | **Details grid:** humidity, wind, pressure, visibility, sunrise and sunset. |
-| ![Forecast](screenshots/03-forecast.png) | **5-day forecast:** select a day to see its 3-hour breakdown. |
-| ![Search](screenshots/04-search.png) | **Search:** another city (for example London) with a rain theme and recent-search chips. |
-| ![Fahrenheit](screenshots/05-fahrenheit.png) | **°F toggle:** all temperatures and wind speeds convert. |
-| ![Error](screenshots/06-error.png) | **Error state:** an unknown city shows a friendly message. |
-| ![Mobile](screenshots/07-mobile.png) | **Mobile layout:** responsive single column. |
-| ![Postman](screenshots/08-postman.png) | **Postman:** `GET /data/2.5/weather?q=Toronto&appid={{APIkey}}` response. |
+![Home](screenshots/01-home.png)
 
-## Notes and assumptions
+**Weather details** – all the values from the API response.
 
-- No `units` parameter is sent, so the API returns Kelvin (as in the Postman sample). The UI converts to °C or °F.
-- Times (local time, sunrise, sunset, forecast hours) are shown in the **searched city's time zone**, using the `timezone` offset from the response.
-- The free plan's `/forecast` endpoint gives 3-hour steps over 5 days. The app groups them into days, using the min/max temperature and the icon closest to midday.
-- The API key is read from `VITE_OWM_API_KEY` and is never committed (`.env` is git-ignored). Because this is a front-end-only app, the key is still visible in the browser's network requests. That is acceptable for a free-tier key in a class project.
+![Details](screenshots/02-details.png)
+
+**Forecast** – clicking Friday shows its 3-hour forecast.
+
+![Forecast](screenshots/03-forecast.png)
+
+**Searching another city** – London, with the recent searches showing under the search bar.
+
+![Search](screenshots/04-search.png)
+
+**Fahrenheit** – switching to °F converts all temperatures and wind speeds to mph.
+
+![Fahrenheit](screenshots/05-fahrenheit.png)
+
+**City not found** – searching a city that doesn't exist shows an error but keeps the last result.
+
+![Error](screenshots/06-error.png)
+
+**Mobile** – the layout stacks into one column on small screens.
+
+![Mobile](screenshots/07-mobile.png)
+
+**Postman** – testing the current weather endpoint for Toronto (key hidden).
+
+![Postman](screenshots/08-postman.png)
+
+## Notes
+
+- Times are shown in the searched city's timezone, using the `timezone` offset from the API.
+- The free forecast endpoint gives data every 3 hours for 5 days, so I grouped it by day and used the min/max temps and the icon closest to midday.
+- `.env` is in `.gitignore` so the key isn't in the repo. Since this is a frontend-only app, the key can still be seen in the browser's network tab, which is fine for a free key.
