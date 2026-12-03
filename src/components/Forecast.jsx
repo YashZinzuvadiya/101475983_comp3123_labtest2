@@ -1,3 +1,4 @@
+import { WiRaindrop } from 'react-icons/wi';
 import WeatherIcon from './WeatherIcon';
 import { capitalize, cityDate, formatTemp, formatTime, weekday } from '../utils/format';
 
@@ -32,7 +33,7 @@ export default function Forecast({ forecast, days, selectedKey, onSelect, unit }
             <WeatherIcon code={d.weather.icon} alt={d.weather.description} />
             <span className="day__max">{formatTemp(d.max, unit, false)}</span>
             <span className="day__min">{formatTemp(d.min, unit, false)}</span>
-            {d.pop > 0.1 && <span className="day__pop">💧 {Math.round(d.pop * 100)}%</span>}
+            {d.pop > 0.1 && <span className="day__pop"><WiRaindrop aria-hidden="true" />{Math.round(d.pop * 100)}%</span>}
           </button>
         ))}
       </div>

@@ -1,3 +1,4 @@
+import { MdLocationOn } from 'react-icons/md';
 import WeatherIcon from './WeatherIcon';
 import { capitalize, formatLongDate, formatTemp, formatTime, weekday } from '../utils/format';
 
@@ -12,7 +13,7 @@ export default function CurrentWeather({ data, unit }) {
         <h2 className="hero__day">{weekday(dt, timezone, 'long')}</h2>
         <p className="hero__date">{formatLongDate(dt, timezone)}</p>
         <p className="hero__place">
-          <span aria-hidden="true">📍</span> {name}, {sys.country}
+          <MdLocationOn className="hero__pin" aria-hidden="true" /> {name}, {sys.country}
         </p>
         <p className="hero__meta">
           Local time {formatTime(dt, timezone)} · {coord.lat.toFixed(2)}°, {coord.lon.toFixed(2)}°

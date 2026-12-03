@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { MdMyLocation, MdSearch } from 'react-icons/md';
 
 /**
  * Search input + "use my location" button + recent-search chips.
@@ -28,7 +29,7 @@ export default function SearchBar({ onSearch, recent, loading }) {
   return (
     <div className="search">
       <form className="search__form" onSubmit={submit} role="search">
-        <span className="search__icon" aria-hidden="true">⌕</span>
+        <MdSearch className="search__icon" aria-hidden="true" />
         <input
           className="search__input"
           type="text"
@@ -41,7 +42,7 @@ export default function SearchBar({ onSearch, recent, loading }) {
           {loading ? 'Loading…' : 'Search'}
         </button>
         <button className="search__geo" type="button" onClick={locate} title="Use my location" aria-label="Use my location">
-          ◎
+          <MdMyLocation aria-hidden="true" />
         </button>
       </form>
       {geoError && <p className="search__hint">{geoError}</p>}

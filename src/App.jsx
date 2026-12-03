@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useMemo, useState } from 'react';
+import { MdErrorOutline, MdRefresh } from 'react-icons/md';
 import SearchBar from './components/SearchBar';
 import CurrentWeather from './components/CurrentWeather';
 import WeatherDetails from './components/WeatherDetails';
@@ -74,7 +75,7 @@ export default function App() {
               ))}
             </div>
             <button type="button" className="icon-btn" onClick={refresh} title="Refresh" aria-label="Refresh">
-              ↻
+              <MdRefresh aria-hidden="true" />
             </button>
           </div>
         </header>
@@ -83,7 +84,7 @@ export default function App() {
 
         {error && (
           <div className="alert" role="alert">
-            ⚠️ {error}
+            <MdErrorOutline className="alert__icon" aria-hidden="true" /> {error}
           </div>
         )}
 
